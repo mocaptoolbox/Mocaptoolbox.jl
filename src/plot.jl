@@ -77,7 +77,7 @@ function Makie.plot!(d::Vector{Sumdiags};level=.95,bpm=nothing)
     end
     y = meansumdiags[:]
     s = lines!(x,y, color = :orange)
-    ci = Mocaptoolbox.get_ci.(eachrow(xm),level=level)
+    ci = Mocaptoolbox.get_percentiles.(eachrow(xm),level=level)
     lower,upper = eachrow(hcat(ci...))
     band!(x,lower,upper;color=(:violet, 0.2))
     return f
@@ -93,5 +93,13 @@ function get_ci(data;level=.95)
     ci_lower = m - t_crit * se
     ci_upper = m + t_crit * se
     return [ci_lower,ci_upper]
+end
+function get_percentiles(data; level=0.95)
+    α = 1 - level
+
+    lower = quantile(data, α / 2)
+    upper = quantile(data, 1 - α / 2)
+
+    return [lower, upper]
 end
 lags2beatlag(lags,bpm) = lags ./ (60/bpm)
