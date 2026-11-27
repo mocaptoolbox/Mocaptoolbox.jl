@@ -6,6 +6,13 @@ function Makie.plot(m::Union{Mocapdata,Normdata};reorder=true)
     end
     return fig
 end
+function Makie.plot!(m::Union{Mocapdata,Normdata};reorder=true)
+    f = Makie.current_figure()
+    ax = Makie.current_axis()
+    for k in 1:size(m.data,2)
+        lines!(ax,m.times.Time,m.data[:,k])
+    end
+end
 function Makie.plot(m::Mocapdata,dim)
     fig = Figure()
     ax = Axis(fig[1,1],xlabel="Time (s)",ylabel="Feature value")
@@ -49,6 +56,25 @@ function Makie.plot(d::Vector{Sumdiags};level=.95,bpm=nothing)
         xlabel = "Beat τ (s)"
     end
     ax = Axis(f[1, 1], title = "Sum across diagonals of XYᵀ (mean across dyads)",xlabel=xlabel)
+    y = meansumdiags[:]
+    s = lines!(x,y, color = :orange)
+    ci = Mocaptoolbox.get_ci.(eachrow(xm),level=level)
+    lower,upper = eachrow(hcat(ci...))
+    band!(x,lower,upper;color=(:violet, 0.2))
+    return f
+end
+function Makie.plot!(d::Vector{Sumdiags};level=.95,bpm=nothing)
+    f = Makie.current_figure()
+    ax = Makie.current_axis()
+    xm = hcat([x.sumdiags for x in d]...)
+    meansumdiags = mean(xm,dims=2)
+    if bpm == nothing
+        x = d[1].lags
+        xlabel = "τ (s)"
+    else
+        x = lags2beatlag(d[1].lags,bpm)
+        xlabel = "Beat τ (s)"
+    end
     y = meansumdiags[:]
     s = lines!(x,y, color = :orange)
     ci = Mocaptoolbox.get_ci.(eachrow(xm),level=level)
