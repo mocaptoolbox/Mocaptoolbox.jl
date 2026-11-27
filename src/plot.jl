@@ -40,7 +40,7 @@ function Makie.plot(d::Sumdiags;bpm=nothing)
     end
     peaklabel = map(x-> Printf.@sprintf("%g", x),[peaklag,d.peakval])
     ax = Axis(f[1, 1], title = "Sum across diagonals of XYᵀ",xlabel=xlabel)
-    s = lines!(x,d.sumdiags, color = :orange)
+    s = lines!(x,d.sumdiags, color = :black)
     annotation!(ax,d.peaklag,d.peakval,text = "($(peaklabel[1]),$(peaklabel[2]))")
     return f
 end
