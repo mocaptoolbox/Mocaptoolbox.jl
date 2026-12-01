@@ -37,7 +37,7 @@ end
 """
 `mcpropsyncmag(m::Mocapdata,Normdata},tempo::Real;bwratio::Float64=.4,power=false::Bool)`
 
-Computes proportion of synchronized magnitude of MoCap data for a target tempo (in BPM). A wavelet transform -based dynamic bandpass filtering is applied. Currently using MATLAB's cwt().
+Computes proportion of synchronized magnitude of MoCap data for a target tempo (in BPM). A wavelet transform -based dynamic bandpass filtering is applied.
 
 """
 function mcpropsyncmag(m::Union{Mocapdata,Normdata},tempo::Real;bwratio::Float64=.4,power=false::Bool)
@@ -53,7 +53,8 @@ function mcpropsyncmag(m::Union{Mocapdata,Normdata},tempo::Real;bwratio::Float64
     p = Vector{Float64}(undef,n)
     scale = []
     for j = 1:n
-        wt[j], wfreq[j] = getcwt(d[:,j],m.freq);
+        wt[j], wfreq[j] = getcwt(d[:,j]);
+        #wt[j], wfreq[j] = getcwt(d[:,j],m.freq);
         wt2[j] = copy(wt[j])
         for k = 1:size(wt[j],2)
             scale = pdf(Normal(f,bwratio*f),wfreq[j])
@@ -159,11 +160,11 @@ function getstft(d)
     L = W - H         # Overlap
 
 end
-function getcwt(d,f)
-    mat"[$w $f] = cwt($d,double($f))"
-    return w, f
-end
-function getcwtt(d)
+# function getcwt(d,f)
+#     mat"[$w $f] = cwt($d,double($f))"
+#     return w, f
+# end
+function getcwt(d)
     n = length(d)
     #c = wavelet(Morlet())
     # c = wavelet(Morlet(π/2), Q = 400, β = 2, s = 500, extraOctaves = -1); freqs = getMeanFreq(computeWavelets(n, c)[1])[1:end]
