@@ -1,6 +1,6 @@
 module Mocaptoolbox
 
-using CSV,DSP,DataFrames,DataInterpolations,Distances,Distributions,FFMPEG,FFTW,FastInterpolations,GeneralizedMorseWavelets,LinearAlgebra,MATLAB,Makie,NaNStatistics,Rotations,STFT,SavitzkyGolay,Statistics,Wavelets,Printf
+using CSV,DSP,DataFrames,DataInterpolations,Distances,Distributions,FFMPEG,FFTW,FastInterpolations,GeneralizedMorseWavelets,LinearAlgebra,Makie,NaNStatistics,Rotations,STFT,SavitzkyGolay,Statistics,Wavelets,Printf
 
 import Base: *
 
